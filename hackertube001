@@ -1,0 +1,99 @@
+---
+
+Hacking the Mainstream
+-rizwx
+
+---
+
+Not every weekend project needs a business plan. Sometimes all it takes is someone who's annoyed enough to ask a better question.
+When Andrej Karpathy started on HackerTube, he wasn't trying to take on YouTube. His question was much smaller than that, and more personal: why am I watching what this system wants me to watch, when I could be watching what interesting people keep telling each other about?
+You probably know the feeling. It's late on a Friday, you're too tired to work and not tired enough to sleep, so you open YouTube. And there it is. Shocked faces. Big red arrows. A title warning you that something will change everything. Karpathy didn't mince words about what he saw: "an enshittified wall of slop."
+Most of us sigh and click something anyway. I suspect that's how a lot of evenings disappear. Karpathy, being the sort of person he is, got up the next morning and started building a replacement.
+By the end of that weekend, right where October turned into November 2026, he had a working website called HackerTube. The idea is easy to explain. It collects the videos that readers of Hacker News, a forum popular with programmers, have been recommending to one another for almost twenty years. You don't sign up for anything. There are 6,454 videos waiting, and by his own estimate the whole thing took about two hours.
+Those two hours are what everyone talked about. I think they're the least interesting part.
+The weekend
+Karpathy is hardly a beginner. He was one of the founding members of OpenAI, he ran AI work at Tesla, and these days he's at Anthropic, which makes the Claude models he used for this project. You should know that last bit going in. It doesn't spoil the experiment, but it matters.
+His setup was about as plain as it gets. He opened the Claude Code app on his Mac, left the Opus 5.5 model on medium effort, and pointed it at a public archive of Hacker News. That archive holds roughly 43 million comments, going back to 2007.
+He only had to do three things by hand. He got a Google Cloud key so the site could look up each video on YouTube, he rented a server, and he bought a domain name. After that he gave Claude the server's address and asked it to update it, lock it down and put the site online. It did.
+Look at what's missing. Nobody held a kickoff meeting or drew up a roadmap. Nobody wrote a slide about market size, or asked whether a video site for Hacker News readers could ever get big enough to be worth it. One person wanted it. That was reason enough.
+We're used to it working the other way round. Software costs a lot to make, so before anyone makes it, they want to know it'll have enough users to pay for itself. But when building gets cheap, you can make something just for your own life. It's allowed to be narrow, even a bit strange. It doesn't have to care about people who don't share your particular itch.
+The funny thing is that lots of people did share it. Karpathy posted the project, and within about fifteen hours his announcement had been viewed more than 3.2 million times. Over on Hacker News, the thread eventually reached 2,895 points and 646 comments.
+And then people did what people do online: they asked for things. Some wanted to sort by date so they could find newer videos, and Karpathy replied that he'd added it. Someone wanted playlists. Someone else wondered what would happen once spammers realised a comment could get a video onto the site. For a few days, this private little fix turned into a public hangout.
+How it picks, and why that works
+The part I like most is how HackerTube decides what gets in. Sharing a link isn't the same as recommending it. People post videos to praise them, sure, but also to make fun of them, to win an argument or to show how wrong someone is. If you just counted links, you'd end up rewarding whatever got people worked up, which is the very problem you were trying to get away from.
+So the site filters in steps. First it goes through all those years of comments looking for YouTube links, and finds well over a hundred thousand different videos. Then comes the test that does most of the work. To stay in, a video needs to have been linked by at least three people, each saying something of their own about it, in at least three different months. Only about seven thousand make it.
+It's a wonderfully simple rule, and there's no AI in it at all. One person raving about a video could just be one odd person. Three people in the same week might be a passing craze. But if it keeps coming up months apart, it's clearly stuck in people's heads. Think of the difference between the song every shop is playing this summer and the one your friend brings up again two years later.
+After that, Claude does the reading. It looks at each comment, along with the headline it was posted under, and works out what the writer meant. Were they recommending the video, just mentioning it, joking or criticising? It also writes a short card for each video saying what it is, why readers liked it and whether it still holds up. Everything gets sorted into 150 topics across 16 areas.
+The work was split up sensibly. Opus wrote the code and ran the show, while teams of the smaller Sonnet 5.5 model handled the repetitive reading. It's a bit like having one editor plan the issue and a few patient assistants open all the mail.
+Ranking follows the same logic. What counts is the number of separate months in which people recommended a video. A single big afternoon doesn't get you very far.
+Then there are the thumbnails, a small change that makes a huge difference. Instead of the cover image the uploader designed (and probably tested to get you to click), HackerTube shows a frame from the middle of the video. You might see a lecturer caught mid-sentence, or a half-finished diagram, or someone's hands over a workbench. Nothing is trying very hard. You just get a glimpse of what the video is actually like, and it's surprisingly restful.
+Finally, there's no login. Your likes, your history and your watch-later list stay in your own browser, so the site can still arrange things for you without asking who you are. The catch is that if you switch devices or clear your browser, all of that stays behind.
+So what would you use it for?
+The obvious answer is a free evening with no plan. HackerTube gives you somewhere to start. A lot of it is lectures, explainers and talks, the kind of thing people recommend because it finally made something click for them. The top-ranked video is the first lesson in 3Blue1Brown's series on linear algebra. I can think of worse Friday nights.
+It isn't all homework, though. The biggest of the sixteen areas is arts, comedy, music and film. Programmers like a laugh too, and they've been passing the good ones around.
+There's also a section called Longs, for when you want to settle in. I find it oddly reassuring. We keep hearing that nobody can pay attention for more than fifteen seconds, and here's a shelf of long videos just sitting there, in no hurry, until you have the time.
+It also works as a kind of memory. Comment threads are a terrible place to store anything. A brilliant recommendation might be buried under an unrelated story, posted nine years ago by someone you'll never hear of. HackerTube digs those up and puts them side by side, with the reasons people gave. That tells you far more than a view count ever could.
+If you're a student, you can find the explanation that programmers have kept going back to for years. If you teach, you can hunt for a talk that's still good long after it stopped being new. And you don't need to be technical at all. Plenty of history, cooking, science and music has wandered into that forum over the years.
+Some people found it weirdly accurate. One Hacker News reader said the front page was closer to what they wanted than their own personalised YouTube feed. That's one person, not a study. Still, it's funny to think that a site that knows nothing about you might do better than one that's been watching your every pause.
+The most lasting use may be something else entirely. Karpathy put the data behind the site into a small 17.8 megabyte download that anyone can reuse, as long as they give credit. It even comes with notes written for AI agents. His suggestion is to hand it to your own assistant and ask for your own version. Maybe you want a weekly email of talks on one subject, or a calmer screen for an elderly parent, or a list with no comedy at all. Go ahead.
+People took him up on it. Within days there were spin-offs for research papers and books. The video site showed it could be done, but the recipe is what people walked away with.
+The numbers
+So how many people actually use it? Honestly, I don't know. As of 12 December 2026, I couldn't find any published figure for users, visitors or monthly traffic, and without the site's own logs any exact number would be a guess. What we can measure is how much noise it made at launch and what's inside it.
+Measure
+Figure
+Source
+Current users
+Not published
+Views of the launch post, first 15 hours or so
+3.2 million+
+CellCog
+Hacker News points and comments
+2,895 and 646
+Hacker News
+Videos in the catalogue
+6,454
+About page
+Labelled comments
+39,834
+About page
+Topics and areas
+150 in 16
+About page
+Channels with the most videos
+TED 96, Veritasium 92, Last Week Tonight 68
+BuildMVPFast
+Tokens used to build
+504 million in, 7.6 million out
+Karpathy, via BuildMVPFast
+Estimated cost at list prices
+About $225 to $270
+BuildMVPFast estimate
+Keep in mind that seeing an announcement isn't the same as using a website. A view can be nothing more than a thumb scrolling past. Those launch figures show that people noticed, not that they stuck around.
+To me, the more telling number is about the comments themselves. An independent count of the public data found that only about four in ten of the labelled mentions were actual recommendations. Nearly half just cited the video.
+The same count found 1,658 videos, about a quarter of the collection, that had been mentioned but never really recommended. So "videos people keep recommending" is a slightly generous description. The labels do tell you which is which, but the shelf is broader than the slogan.
+Why this is such a smart use of AI
+"AI builds website in two hours" makes a fine headline, but we've all read it before. What caught my attention is what the AI was for. It took years of a community's opinions and put them to work for one person's curiosity.
+Claude wasn't asked to make videos or imitate a presenter, and it wasn't asked to decide what's good. People had already done the deciding. For years, thousands of them had been saying "you should watch this." The trouble was that those remarks were scattered everywhere, far too widely for anyone to gather up over a weekend.
+So the job was to read them all and tell real praise from sarcasm, or a recommendation from a passing reference. It's dull work, there's a mountain of it, and it's just ambiguous enough that a keyword search would fall flat. That's exactly where a language model is useful. Simple rules did the simple filtering, and the model came in where someone had to understand what a sentence meant.
+The effort went to the right place, too. By Karpathy's own tally, more than nine tenths of the tokens (the chunks of text a model processes) were spent on labelling comments. Building the site and putting it online took only about a million tokens of the bigger model. The costly part was the listening.
+The recommendation systems we're used to learn from what we do: what we click, how long we hang around, when we give up. That sounds honest, but it can fool you. People slow down to look at a car crash. It doesn't mean they want an evening of car crashes. A written recommendation is different, because someone stopped, typed out why, and put their name (or at least their username) to it. They vouched for it.
+None of this makes HackerTube neutral. The name tells you whose taste you're getting, and it leans heavily towards what programmers enjoy. A wonderful video that nobody there mentioned simply isn't on the shelf. Claude will misread the odd joke. New videos have to wait, because they can't collect three months of praise in a week. And everything still lives on YouTube, under YouTube's rules.
+Popularity could hurt it, too. Once a comment can put a video on a well-known site, someone is bound to start faking comments. Part of the reason the recommendations were trustworthy is that nobody had a reason to game them.
+Still, these are flaws you can see and argue with. The rules are out in the open and the data is there to download. Think three months is too strict? Ask for two. Not a Hacker News sort of person? Try the same trick on a gardening forum, a film club's archive or your own department's reading lists. You can open this feed up and rebuild it, which is more than you can say for most of them.
+
+The part that's still up to us
+A week later, Karpathy made a second video viewer from a different list of channels, and said this one took three minutes. It's tempting to marvel at the shrinking clock. But speed only tells you how quickly you can get what you asked for, not whether it was worth asking for.
+That bit is still on us. Someone has to notice they've wasted another evening and actually mind. Someone has to suspect that better things are out there, and that other people have been pointing at them all along. Someone has to decide that a video people still love years later is a better bet than whatever is spiking today.
+HackerTube isn't going to fix the attention economy, and it may never have a user count to brag about. That's fine. One person got fed up, made himself something better, and then left the instructions lying around for the rest of us.
+So the next time your screen serves up something you never asked for, maybe wait a second before you click. Who picked this, and what's in it for them? And whose recommendation would you actually trust?
+
+---
+
+Sources
+Checked 12 December 2026.
+HackerTube, About
+Hacker News launch discussion
+The Decoder
+CellCog
+BuildMVPFast
+explainx.ai
